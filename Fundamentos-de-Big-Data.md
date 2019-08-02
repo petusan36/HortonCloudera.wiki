@@ -109,3 +109,58 @@ _En febrero de 2006, Hadoop se separa de Nutch y forma su propia compañía. Mes
 _En 2009, la universidad de Berkeley se encontraba realizando desarrollos en Machine Learning basados en Hadoop. Los desarrollos en Machine Learning conllevan la ejecución de un código que itera sobre el mismo conjunto de datos. Esto suponía que hadoop tuviese que acceder al disco duro en cada iteración para obtener los datos. Estos investigadores se dieron cuenta y empezaron el desarrollo de Apache Spark, un software basado en Hadoop que trabaja sobre la memoria RAM para mejorar la velocidad en el acceso a la lecutra y escritura de información._
 _En 2013, Apache Spark pasa a ser un proyecto Apache rivalizando en los últimos años contra Hadoop._
 _En solo 13 años, desde la publicación de los primeros papers de Google, han aparecido diversas tecnologías open source que han contribuido de forma directa o indirecta al desarrollo de herramientas big data que ofrecen a los desarrolladores la oportunidad de poner en práctica sus ideas._
+
+# Que es procesamiento paralelo en Big Data?
+Es el proceso que realiza la división de tareas que serán procesadas al mismo tiempo y de forma aislada. De esta forma, el sistema es más eficiente en el procesamiento de datos.
+
+_Para procesar datos en paralelo, el maestro necesita cargar los datos, dividirlos en trozos y distribuirlos a los esclavos para su cálculo._
+
+# Que es HDFS?
+HDFS es el sistema de ficheros distribuido de Hadoop. El calificativo distribuido, expresa la característica más significativa de este sistema de ficheros, el cual es su capacidad para almacenar los archivos en un clúster de varias máquinas.
+
+Esta característica es imperante cuando se pretenden almacenar grandes cantidades de datos, puesto que en general no es posible almacenar cientos de terabytes o petabytes en una única máquina.
+
+## Características
+HDFS, es un sistema de ficheros que está especialmente diseñado para funcionar bien cuando se almacenan archivos grandes, que posteriormente se leerán de forma secuencial.
+
+HDFS no se comporta especialmente bien cuando lo que se pretende es realizar accesos aleatorios a los archivos, ni cuando estos se actualizan frecuentemente.
+
+Como se ha comentado, el hecho de que el sistema de ficheros sea distribuido proporciona ventajas, pues se pueden almacenar muchos más datos que los que se podrían almacenar en una sola máquina. Además, en general la cantidad de datos que se puede almacenar puede escalar con facilidad, ya que basta con añadir nuevos nodos al clúster para aumentar su capacidad de almacenamiento.
+
+HDFS proporciona redundancia, es decir, almacena los ficheros varias veces y en varios equipos distintos, para evitar que si uno de ellos falla, los datos se pierdan. Esto además, permite que se pueda emplear hardware relativamente económico para desplegar Hadoop, puesto que el sistema es tolerante a fallos.
+
+## Almacenamiento de datos en HDFS
+Hadoop proporciona una interfaz para leer y escribir en HDFS a través de comandos de consola. Estos comandos pueden ejecutarse en cualquier máquina que tenga instalada Hadoop, indistintamente de que sea máster o esclavo, siempre que ejecute el servicio de HDFS.
+
+# Como es la arquitectura estándar para HDFS?
+Dentro de esta sección se explica el funcionamiento interno de HDFS, y qué mecanismos son los que lo convierten en un sistema adecuado para el almacenamiento de grandes cantidades de datos. Si bien es cierto que los desarrolladores pueden emplear HDFS sin necesidad de conocer los detalles de su funcionamiento (pues la interfaz que proporciona abstrae de estos detalles), es importante tener una idea del funcionamiento de HDFS a bajo nivel, para poder comprender mejor las operaciones que se realizan cada vez que se leen o escriben ficheros.
+
+## Almacenamiento en bloques
+El primer concepto que hay que entender es que HDFS almacena los archivos como bloques, que es la unidad mínima que puede leer o escribir. Todos los ficheros están divididos en bloques, que por defecto tienen un tamaño de 128 MB.
+
+Además, no es necesario que todos los bloques de un fichero se almacenen en la misma máquina del clúster (de hecho, habitualmente esto no ocurrirá). Esto da lugar a dos ventajas a la hora de trabajar con ficheros grandes:
+
+Se pueden escribir ficheros que sean mayores que la capacidad de almacenamiento de cada una de las máquinas por separado.
+
+Se puede leer un fichero de forma paralela, puesto que cada máquina puede leer un fragmento distinto al mismo tiempo. Este es uno de los principios fundamentales del paradigma de programación MapReduce.
+
+Como se comentó anteriormente, HDFS proporciona un almacenamiento redundante con el fin de proporcionar tolerancia a fallos, en el caso de que alguna máquina deje de estar disponible. Esta redundancia se realiza a nivel de bloque, es decir, cada bloque se almacena varias veces en máquinas distintas, siendo por defecto el factor de replicación de 3 (es decir, cada bloque se almacena tres veces).
+
+## Proceso de lectura
+El proceso que se lleva a cabo cuando un cliente desea obtener un archivo de HDFS se lleva a cabo siguiendo los pasos que se detallan a continuación:
+
+1. El cliente solicita al namenode que le proporcione un fichero.
+2. El namenode consulta en la tabla de metadatos los bloques que componen el fichero y su localización en el clúster.
+3. El namenode devuelve al cliente una lista de bloques, así como los equipos en los que puede encontrar cada uno de ellos.
+4. El cliente contacta con un equipo para obtener cada bloque.
+5. El cliente compone el archivo.
+
+## Proceso de escritura
+De forma similar al caso anterior, el proceso que se lleva a cabo cuando un cliente desea escribir un archivo en HDFS, es de la siguiente manera:
+
+1. El cliente solicita al namenode realizar una escritura de un archivo.
+2. El namenode realiza algunas comprobaciones previas, para comprobar que se puede escribir el fichero y que el cliente tiene permisos para hacerlo.
+3. El cliente particiona el fichero en bloques, que escribirá de forma secuencial. Para cada bloque, el namenode le proporciona una lista de datanodes en los que se escribirá.
+4. El cliente contacta con el primer datanode para pedirle que escriba el bloque. Este datanode se encargará de propagar el bloque al segundo, etc.
+5. El último datanode en escribir el bloque devolverá una confirmación (ACK) hacia atrás, hasta que el primer datanode mandará la confirmación al cliente.
+6. Una vez que el cliente ha escrito todos los bloques, manda una confirmación al namenode de que el proceso se ha completado.
