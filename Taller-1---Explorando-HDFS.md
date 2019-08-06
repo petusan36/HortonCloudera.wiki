@@ -6,7 +6,7 @@ Para el ejercicio vamos a descargar los siguientes archivos: geolocation.csv y t
 
 `wget https://github.com/hortonworks/data-tutorials/raw/master/tutorials/hdp/manage-files-on-hdfs-via-cli-ambari-files-view/assets/drivers-datasets/trucks.csv`
 
-Con la instrucción anterior debió crear dos archivos en la ruta elegida, que se puede consultar con la sentencia ls
+Con la instrucción anterior debió crear dos archivos en la ruta elegida, que se puede consultar con la sentencia `ls`
 
 ![Revisión creación ficheros en máquina virtual](https://github.com/petusan36/HortonCloudera/blob/master/Imagenes/Taller%201/hdp_t1_1.PNG)
 
