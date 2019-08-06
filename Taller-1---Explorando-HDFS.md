@@ -13,7 +13,8 @@ Con la instrucción anterior debió crear dos archivos en la ruta elegida, que s
 **_Es muy importante entender que los archivos se crearon en el sistema de archivos de la máquina y no de Hadoop._**
 
 Una vez descargados los archivos y para poder asignar los privilegios que se requieren, se deben ejecutar los siguientes comandos:
-1. Nos registramos con el usuario que tiene hadoop que es el `hdfs` para esto escribimos la siguiente línea en la terminal: `su hdfs` luego, similar que en la consola de comando de windows, usamos el comando para ir hasta la raíz del usuario al que se le va a asignar permisos, para dar el acceso, eso lo hacemos por medio del comando `cd`
+
+Nos registramos con el usuario que tiene hadoop que es el `hdfs` para esto escribimos la siguiente línea en la terminal: `su hdfs` luego, similar que en la consola de comando de windows, usamos el comando para ir hasta la raíz del usuario al que se le va a asignar permisos, para dar el acceso, eso lo hacemos por medio del comando `cd`
 
 ![uso hdfs usuario y dirección a la raiz](https://github.com/petusan36/HortonCloudera/blob/master/Imagenes/Taller%201/hdp_t1_2.PNG)
 
