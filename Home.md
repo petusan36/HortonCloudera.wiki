@@ -5,4 +5,4 @@
 [Sandbox Port Forwards HDP 3.0.1](https://github.com/petusan36/HortonCloudera/wiki/Sandbox-Port-Forwards---HDP-3.0.1)
 
 ## Talleres
-1. [Taller 1 Explorando HDFS](https://github.com/petusan36/HortonCloudera/wiki/Taller-1---Explorando-HDFS)
+1. [Explorando HDFS](https://github.com/petusan36/HortonCloudera/wiki/Taller-1---Explorando-HDFS)
