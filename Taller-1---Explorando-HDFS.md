@@ -21,34 +21,18 @@ Como podemos observar el usuario ya no aparece como **_root_** al principio sino
 
 Luego se deben dar los permisos al usuario sobre el directorio que queremos trabajar `hdfs dfs -chmod 777 /user`, con esto se le asignan los permisos full al usuario **hdfs** sobre el directorio **/user**, una vez asignados los permisos, se puede retornar al usuario root para continuar con los siguientes pasos, esto se puede hacer con el comando `exit`
 
-#Creates a directory called hadoop under users
-hdfs dfs -mkdir /user/hadoop
+![asignación permisos sobre directorio](https://github.com/petusan36/HortonCloudera/blob/master/Imagenes/Taller%201/hdp_t1_3.PNG)
 
-#Creates two directories geolocation.csv and trucks.csv under the directory hadoop
-hdfs dfs -mkdir /user/hadoop/geolocation /user/hadoop/trucks
+Lo siguiente a realizar es crear una serie de directorios en los que se van a guardar los archivos que están en la máquina, dentro del **sistema de archivos distribuidos de Hadoop (HDFS)**, para esto, vamos a crear primero el directorio raíz que va a contener otras dos carpetas en las que se van a guardar los archivos, en la terminal escribimos el siguiente comando `hdfs dfs -mkdir /user/hadoop`, luego vamos a crear los otros dos directorios: `hdfs dfs -mkdir /user/hadoop/geolocation /user/hadoop/trucks`, _"Notese que siempre estamos escribiendo la ruta completa donde se están aplicando los cambios para el comando"_. 
 
-#Copy the geolocation.csv file to HDFS
-hdfs dfs -put geolocation.csv /user/hadoop/geolocation
+![Creación carpetas en hdfs](https://github.com/petusan36/HortonCloudera/blob/master/Imagenes/Taller%201/hdp_t1_4.PNG)
 
-#Copy the trucks.csv file to HDFS
-hdfs dfs -put trucks.csv /user/hadoop/trucks
+Una vez creadas las carpetas vamos a mover los archivos a cada una de las carpetas usando el comando `put` escribimos las siguientes líneas para cada una de las carpetas, geolocation: `hdfs dfs -put geolocation.csv /user/hadoop/geolocation`, trucks: `hdfs dfs -put trucks.csv /user/hadoop/trucks`. Validamos la creación con el comando `hdfs dfs -ls /user/hadoop/geolocation /user/hadoop/trucks`
 
+![Copiado de archivos a HDFS](https://github.com/petusan36/HortonCloudera/blob/master/Imagenes/Taller%201/hdp_t1_5.PNG)
 
-#List the content of the hadoop directory
-hdfs dfs -ls /user/hadoop
+De igual manera con el comando `get` podemos enviar archivos al sistema de archivos de la máquina virtual, desde **HDFS**, usando el siguiente comando `hdfs dfs -get /user/hadoop/geolocation/geolocation.csv /home/`, para validar el copiado lo podemos hacer por medio del comando `ls /home`
 
-#List the content of the geolocation directory
-hdfs dfs -ls /user/hadoop/geolocation
+![Copiado hacia de HDFS a la máquina](https://github.com/petusan36/HortonCloudera/blob/master/Imagenes/Taller%201/hdp_t1_6.PNG)
 
-##List the content of the trucks directory
-hdfs dfs -ls /user/hadoop/trucks
-
-#Syntax for displaying the size of a file and directory in HDFS
-hdfs dfs -du URI
-
-#Displays the size of the directories in the hadoop directory including the geolocation.csv file
-hdfs dfs -du  /user/hadoop/ /user/hadoop/geolocation/geolocation.csv
-
-
-#Copying geolocation.csv into your local file system directory
-hdfs dfs -get /user/hadoop/geolocation/geolocation.csv /home/
+De lo anterior podemos concluir que, aunque estamos trabajando sobre una máquina se pueden tener distribuciones diferentes para los sistemas de archivos, en este caso **_HDFS vs sistema de archivos de la máquina( ext2, ext3, FAT, FAT32, etc)_** y es necesario identificar cuando se trabaja con uno y cuando con otro.
